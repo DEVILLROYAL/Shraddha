@@ -1,0 +1,101 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --bg: #070711;
+  --ink: #fff8f3;
+  --muted: #c9bfd6;
+  --pink: #ff6db3;
+  --gold: #ffd27a;
+  --violet: #8d69ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255, 109, 179, 0.18), transparent 26rem),
+    radial-gradient(circle at 85% 25%, rgba(141, 105, 255, 0.2), transparent 30rem),
+    linear-gradient(180deg, #05050c 0%, #101023 48%, #221329 100%);
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.glass {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(22px);
+}
+
+.aurora {
+  background:
+    linear-gradient(115deg, transparent 0 18%, rgba(255, 109, 179, 0.18) 28%, transparent 46%),
+    linear-gradient(65deg, transparent 0 24%, rgba(255, 210, 122, 0.14) 35%, transparent 54%),
+    linear-gradient(140deg, transparent 0 30%, rgba(104, 255, 215, 0.12) 44%, transparent 66%);
+  filter: blur(18px);
+  animation: auroraFloat 14s ease-in-out infinite alternate;
+}
+
+@keyframes auroraFloat {
+  from {
+    transform: translate3d(-4%, -2%, 0) scale(1.05);
+  }
+  to {
+    transform: translate3d(3%, 4%, 0) scale(1.15);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(var(--x), 110vh, 0) scale(0.7);
+    opacity: 0;
+  }
+  12%, 85% {
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(calc(var(--x) + var(--dx)), -10vh, 0) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes shooting {
+  0%, 72% {
+    opacity: 0;
+    transform: translate3d(-8vw, -4vh, 0) rotate(-22deg);
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(88vw, 34vh, 0) rotate(-22deg);
+  }
+}
